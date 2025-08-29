@@ -14,8 +14,8 @@ To use this theme with your Tutor-managed Open edX instance:
 1. Clone this repository to your Tutor environment's themes directory:
 
    ```bash
-   git clone https://github.com/your-username/openedx-theme.git \
-     "$(tutor config printroot)/env/build/openedx/themes/openedx-theme"
+   git clone git@github.com:madrasafree/madrasa-theme.git \
+     "$(tutor config printroot)/env/build/openedx/themes/madrasa-theme"
    ```
 
 2. Rebuild the OpenedX Docker image to include your theme:
@@ -27,7 +27,7 @@ To use this theme with your Tutor-managed Open edX instance:
 3. Enable your theme with the settheme command:
 
    ```bash
-   tutor local do settheme openedx-theme
+   tutor local do settheme madrasa-theme
    ```
 
 4. Restart your Tutor services for the changes to take effect.
@@ -38,7 +38,7 @@ Your theme should follow this structure:
 
 ```
 openedx/themes/
-    openedx-theme/
+    madrasa-theme/
         cms/
             static/
             templates/

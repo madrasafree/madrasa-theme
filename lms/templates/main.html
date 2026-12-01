@@ -238,6 +238,14 @@ from common.djangoapps.pipeline_mako import render_require_js_path_overrides
     % endif
   % endif
 
+  ## Course-wide Custom CSS/JS (Studio > Advanced Settings), as in stock Maple main.html.
+  ## CSS goes after the Bootstrap CDN stylesheet above, so course rules win over Bootstrap.
+  % if course and course is not UNDEFINED and render_course_wide_assets:
+  % for css in course.course_wide_css:
+    <link rel="stylesheet" href="${css | h}" type="text/css">
+  % endfor
+  % endif
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PEFBP00SFW"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
@@ -245,6 +253,12 @@ from common.djangoapps.pipeline_mako import render_require_js_path_overrides
     gtag('js', new Date());
     gtag('config', 'G-PEFBP00SFW');
 </script>
+
+  % if course and course is not UNDEFINED and render_course_wide_assets:
+  % for js in course.course_wide_js:
+  <script type="text/javascript" src="${js | h}"></script>
+  % endfor
+  % endif
 
 </body>
 </html>
